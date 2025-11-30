@@ -1,0 +1,174 @@
+/* style.css */
+
+@font-face {
+    font-family: 'Switzer';
+    src: url('Switzer-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Switzer';
+    src: url('Switzer-VariableItalic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+:root {
+    --primary-color: #D6F6FF;
+    --secondary-color: #803E00;
+    --secondary-color-dark: #572A00;
+    --secondary-color-darker: #401F00;
+    --font-family: Switzer, Arial, sans-serif;
+    --step-0: clamp(1rem, 0.9744rem + 0.1136vw, 1.0625rem);
+    --step-1: clamp(1.414rem, 1.2892rem + 0.5548vw, 1.7191rem);
+    --step-2: clamp(1.9994rem, 1.6794rem + 1.4221vw, 2.7815rem);
+    --step-3: clamp(2.8271rem, 2.1426rem + 3.0425vw, 4.5005rem);
+    --step-4: clamp(3.9976rem, 2.654rem + 5.9714vw, 7.2819rem);
+    --step-5: clamp(5.6526rem, 3.1451rem + 11.1445vw, 11.7821rem);
+    --step-6: clamp(7.9928rem, 3.4639rem + 20.1284vw, 19.0634rem);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+h1, p {
+    font-family: var(--font-family);
+    text-box: trim-both cap alphabetic;
+    margin: 0;
+}
+p {
+    font-size: var(--step-0);
+    color: var(--secondary-color);
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: var(--step-3);
+    color: var(--secondary-color);
+    letter-spacing: -0.045em;
+    line-height: 0.8;
+    width: auto;
+}
+
+span {
+    font-family: var(--font-family);
+    font-size: var(--step-0);
+    color: var(--secondary-color);
+    letter-spacing: -0.03em;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+}
+
+.counter-container {
+    grid-area: counter-container;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.credit-container {
+    grid-area: credit-container;
+    text-align: center;
+    font-size: var(--step-0);
+    color: var(--secondary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas: 
+        "."
+        "counter-container"
+        "credit-container";
+}
+
+#counter {
+    margin: 0;
+    width: 11.5rem;
+    padding: 0.3rem;
+    border: var(--secondary-color-dark) solid 3px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--secondary-color);
+    border-radius: 0.5rem;
+    margin: max(1dvw, 0.6rem);
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.counter-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.count-text {
+    font-size: var(--step-1);
+    color: var(--primary-color);
+}
+
+#count {
+    font-size: var(--step-1);
+    color: var(--primary-color);
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background-color: var(--secondary-color-dark);
+    border: none;
+    border-radius: 0.3rem;
+    transition: all 0.4s ease-out;
+}
+
+svg {
+    stroke: var(--primary-color);
+}
+
+.link {
+    text-decoration: none;
+    color: var(--secondary-color);
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+    font-weight: 500;
+    text-shadow: #401F00 0px 0px 0px;
+}
+
+.button:hover {
+    cursor: pointer;
+    background-color: var(--primary-color);
+}
+
+.button:hover svg {
+    stroke: var(--secondary-color-dark);
+}
+
+.link:hover {
+    color: black;
+}
